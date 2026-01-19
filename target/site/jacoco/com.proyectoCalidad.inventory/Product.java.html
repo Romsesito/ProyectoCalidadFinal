@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Product.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sistema-inventario</a> &gt; <a href="index.source.html" class="el_package">com.proyectoCalidad.inventory</a> &gt; <span class="el_source">Product.java</span></div><h1>Product.java</h1><pre class="source lang-java linenums">package com.proyectoCalidad.inventory; // Opcional: usa tu propio paquete
+
+/**
+ * Representa un producto en el inventario.
+ * Soluciona: Encapsulamiento y Nombres Confusos.
+ */
+public class Product {
+    // Nombres descriptivos (Clean Code)
+    private String name;
+    private int quantity;
+    private double price;
+
+<span class="fc" id="L13">    public Product(String name, int quantity, double price) {</span>
+        // Validación de datos (Manejo de errores que faltaba)
+<span class="fc bfc" id="L15" title="All 2 branches covered.">        if (quantity &lt; 0) {</span>
+<span class="fc" id="L16">            throw new IllegalArgumentException(&quot;La cantidad no puede ser negativa.&quot;);</span>
+        }
+<span class="fc bfc" id="L18" title="All 2 branches covered.">        if (price &lt; 0) {</span>
+<span class="fc" id="L19">            throw new IllegalArgumentException(&quot;El precio no puede ser negativo.&quot;);</span>
+        }
+<span class="fc" id="L21">        this.name = name;</span>
+<span class="fc" id="L22">        this.quantity = quantity;</span>
+<span class="fc" id="L23">        this.price = price;</span>
+<span class="fc" id="L24">    }</span>
+
+    // Getters
+    public String getName() {
+<span class="nc" id="L28">        return name;</span>
+    }
+
+    public int getQuantity() {
+<span class="nc" id="L32">        return quantity;</span>
+    }
+
+    public double getPrice() {
+<span class="nc" id="L36">        return price;</span>
+    }
+
+    // Método toString para facilitar la impresión (Responsabilidad única de
+    // formato)
+    @Override
+    public String toString() {
+<span class="nc" id="L43">        return String.format(&quot;Producto: %s | Cantidad: %d | Precio: $%.2f&quot;, name, quantity, price);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

@@ -1,0 +1,4 @@
+#Mon Jan 19 02:27:41 ECT 2026
+configuration*?=FFD64E0EC1FE183EC911BA37E266B5A82110004A
+module-resource*?\:checkstyle-suppressions.xml=5CB58E83C41E041317EA218175FCABAEE8A2166E
+module-resource*?\:checkstyle-xpath-suppressions.xml=402DAC7EA25FA8E3B14B24D780436CFDCDB399F3

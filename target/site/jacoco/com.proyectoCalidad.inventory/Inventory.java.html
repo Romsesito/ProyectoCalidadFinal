@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Inventory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sistema-inventario</a> &gt; <a href="index.source.html" class="el_package">com.proyectoCalidad.inventory</a> &gt; <span class="el_source">Inventory.java</span></div><h1>Inventory.java</h1><pre class="source lang-java linenums">package com.proyectoCalidad.inventory;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class Inventory {
+    // Usamos composición: Una lista de objetos Product
+    private List&lt;Product&gt; products;
+
+<span class="fc" id="L11">    public Inventory() {</span>
+<span class="fc" id="L12">        this.products = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L13">    }</span>
+
+    /**
+     * Agrega un producto al inventario.
+     * Soluciona: Métodos extensos y manejo de errores.
+     */
+    public void addProduct(String name, int quantity, double price) {
+        // 1. Verificar si el producto ya existe (Evitar duplicados)
+<span class="pc bpc" id="L21" title="1 of 2 branches missed.">        if (findProductByName(name).isPresent()) {</span>
+<span class="nc" id="L22">            System.err.println(&quot;Error: El producto '&quot; + name + &quot;' ya existe.&quot;);</span>
+<span class="nc" id="L23">            return;</span>
+        }
+
+        try {
+            // 2. Crear el objeto (aquí se validan negativos automáticamente por el
+            // constructor de Product)
+<span class="fc" id="L29">            Product newProduct = new Product(name, quantity, price);</span>
+<span class="fc" id="L30">            products.add(newProduct);</span>
+<span class="fc" id="L31">            System.out.println(&quot;Éxito: Producto agregado.&quot;);</span>
+<span class="fc" id="L32">        } catch (IllegalArgumentException e) {</span>
+            // 3. Captura errores de validación
+<span class="fc" id="L34">            System.err.println(&quot;Error al agregar: &quot; + e.getMessage());</span>
+<span class="fc" id="L35">        }</span>
+<span class="fc" id="L36">    }</span>
+
+    /**
+     * Método auxiliar para buscar (Clean Code: extraer lógica).
+     */
+    private Optional&lt;Product&gt; findProductByName(String name) {
+<span class="fc" id="L42">        return products.stream()</span>
+<span class="pc" id="L43">                .filter(p -&gt; p.getName().equalsIgnoreCase(name))</span>
+<span class="fc" id="L44">                .findFirst();</span>
+    }
+
+    public void printInventory() {
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (products.isEmpty()) {</span>
+<span class="nc" id="L49">            System.out.println(&quot;El inventario está vacío.&quot;);</span>
+<span class="nc" id="L50">            return;</span>
+        }
+        // Usamos el toString() del producto
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        for (Product p : products) {</span>
+<span class="nc" id="L54">            System.out.println(p);</span>
+<span class="nc" id="L55">        }</span>
+<span class="nc" id="L56">    }</span>
+
+    // Main para probar manualmente
+    public static void main(String[] args) {
+<span class="nc" id="L60">        Inventory inv = new Inventory();</span>
+
+<span class="nc" id="L62">        System.out.println(&quot;--- Prueba 1: Agregar correcto ---&quot;);</span>
+<span class="nc" id="L63">        inv.addProduct(&quot;Laptop&quot;, 5, 1000.0);</span>
+
+<span class="nc" id="L65">        System.out.println(&quot;\n--- Prueba 2: Error precio negativo ---&quot;);</span>
+<span class="nc" id="L66">        inv.addProduct(&quot;Mouse&quot;, 10, -20.0); // Debería fallar</span>
+
+<span class="nc" id="L68">        System.out.println(&quot;\n--- Prueba 3: Error duplicado ---&quot;);</span>
+<span class="nc" id="L69">        inv.addProduct(&quot;Laptop&quot;, 2, 500.0); // Debería fallar</span>
+
+<span class="nc" id="L71">        System.out.println(&quot;\n--- Inventario Final ---&quot;);</span>
+<span class="nc" id="L72">        inv.printInventory();</span>
+<span class="nc" id="L73">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
